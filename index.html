@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estereotipos de los Héroes Nacionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAFAF9;
+    --bg-alt: #F1F2FD;
+    --ink: #16181D;
+    --muted: #6E7178;
+    --line: #E7E7E4;
+    --accent: #2E4FE0;
+    --accent-soft: #EEF1FF;
+    --radius: 14px;
+    --max: 1120px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3{ font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.01em; }
+
+  .mono{ font-family: 'IBM Plex Mono', monospace; }
+
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  a{ color: inherit; text-decoration: none; }
+
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* nav*/
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(250,250,249,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 24px;
+  }
+  .logo{ font-weight:700; font-size:1.1rem; display:flex; align-items:center; gap:8px; }
+  .logo .dot{ width:9px; height:9px; border-radius:50%; background: var(--accent); display:inline-block; }
+  .nav-links{ display:flex; gap:32px; font-size:0.92rem; color: var(--muted); }
+  .nav-links a:hover{ color: var(--ink); }
+  .nav-cta{
+    background: var(--ink); color:#fff; padding:9px 18px; border-radius: 100px;
+    font-size:0.88rem; font-weight:500;
+  }
+  .nav-cta:hover{ background: var(--accent); }
+  @media (max-width: 760px){ .nav-links{ display:none; } }
+
+  /* hero */
+  .hero{ padding: 96px 0 56px; text-align:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    padding:6px 14px; border-radius:100px; margin-bottom:24px;
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight:700; max-width: 820px; margin: 0 auto 20px;
+  }
+  .hero p{
+    font-size: 1.15rem; color: var(--muted); max-width: 560px; margin: 0 auto 34px;
+  }
+  .hero-ctas{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .btn-primary{
+    background: var(--accent); color:#fff; padding:13px 26px; border-radius:100px;
+    font-weight:600; font-size:0.95rem; border:1px solid var(--accent);
+    transition: transform .15s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); }
+  .btn-ghost{
+    padding:13px 26px; border-radius:100px; font-weight:600; font-size:0.95rem;
+    border:1px solid var(--line); color: var(--ink);
+  }
+  .btn-ghost:hover{ border-color: var(--ink); }
+
+  /* videito */
+  .showcase{ padding: 20px 0 90px; }
+  .video-frame{
+    position:relative;
+    max-width: 900px; margin: 0 auto;
+    aspect-ratio: 16/9;
+    background: var(--ink);
+    border-radius: var(--radius);
+    overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 30px 60px -25px rgba(22,24,29,0.35);
+  }
+  .video-frame video, .video-frame iframe{
+    width:100%; height:100%; object-fit:cover; border:0; display:block;
+  }
+  .video-placeholder{
+    color: rgba(255,255,255,0.55); text-align:center; padding: 20px;
+  }
+  .video-placeholder .mono{ font-size:0.78rem; letter-spacing:0.05em; }
+  .video-placeholder p{ margin-top:10px; font-family:'Space Grotesk',sans-serif; font-size:1.05rem; color:#fff; }
+  .rec-tag{
+    position:absolute; top:16px; left:16px;
+    display:flex; align-items:center; gap:6px;
+    background: rgba(255,255,255,0.12); color:#fff;
+    font-size:0.72rem; padding:6px 10px; border-radius:100px;
+    backdrop-filter: blur(4px);
+  }
+  .rec-tag .rec-dot{ width:6px; height:6px; border-radius:50%; background:#ff5a5a; }
+  .duration-tag{
+    position:absolute; bottom:16px; right:16px;
+    background: rgba(255,255,255,0.12); color:#fff;
+    font-size:0.72rem; padding:6px 10px; border-radius:100px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* section labels */
+  .section-label{
+    font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    color: var(--accent); margin-bottom:10px; display:block;
+  }
+  .features{ padding: 70px 0; border-top:1px solid var(--line); }
+  .features-head{ max-width: 620px; margin-bottom:48px; }
+  .features-head h2{ font-size: clamp(1.7rem,3vw,2.3rem); margin-bottom:12px; }
+  .features-head p{ color: var(--muted); font-size:1.02rem; }
+
+  .feature-grid{
+    display:grid; grid-template-columns: repeat(3,1fr); gap:24px;
+  }
+  @media (max-width: 800px){ .feature-grid{ grid-template-columns:1fr; } }
+
+  .feature-card{
+    border:1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; background:#fff;
+  }
+  .feature-tag{
+    display:inline-block; font-size:0.7rem; letter-spacing:0.05em;
+    padding:4px 10px; border-radius:100px; background: var(--bg-alt);
+    color: var(--accent); margin-bottom:16px;
+  }
+  .feature-card h3{ font-size:1.15rem; margin-bottom:8px; }
+  .feature-card p{ color: var(--muted); font-size:0.95rem; }
+
+  /* imagenes */
+  .gallery{ padding: 70px 0; border-top:1px solid var(--line); }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 140px;
+    gap: 16px;
+  }
+  .gallery-grid .img-slot:nth-child(1){ grid-column: span 2; grid-row: span 2; }
+  .gallery-grid .img-slot:nth-child(4){ grid-column: span 2; }
+  .gallery-grid .img-slot:nth-child(5){ grid-column: span 2; }
+  @media (max-width: 760px){
+    .gallery-grid{ grid-template-columns: repeat(2,1fr); grid-auto-rows: 120px; }
+    .gallery-grid .img-slot:nth-child(1){ grid-column: span 2; grid-row: span 1; }
+  }
+  .img-slot{
+    position:relative; border-radius: var(--radius); overflow:hidden;
+    background: var(--bg-alt);
+    border:1px dashed #C6CBF5;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .img-slot img{ width:100%; height:100%; object-fit:cover; display:none; }
+  .img-slot.has-img img{ display:block; }
+  .img-slot.has-img{ border-style:solid; border-color: var(--line); }
+  .img-caption{
+    position:absolute; bottom:8px; left:8px;
+    background: rgba(22,24,29,0.75); color:#fff;
+    font-size:0.68rem; padding:4px 8px; border-radius:6px;
+  }
+  .img-hint{ color:#7A80D8; font-size:0.78rem; text-align:center; padding:0 10px; }
+
+  /* detail */
+  .detail{ padding:70px 0; border-top:1px solid var(--line); }
+  .detail-grid{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:56px; align-items:start;
+  }
+  @media (max-width: 800px){ .detail-grid{ grid-template-columns:1fr; gap:32px; } }
+  .detail h2{ font-size: clamp(1.6rem,3vw,2.1rem); margin-bottom:16px; }
+  .detail p{ color: var(--muted); margin-bottom:16px; }
+  .spec-list{ border-top:1px solid var(--line); }
+  .spec-row{
+    display:flex; justify-content:space-between; padding:14px 0;
+    border-bottom:1px solid var(--line); font-size:0.92rem;
+  }
+  .spec-row span:first-child{ color: var(--muted); }
+  .spec-row span:last-child{ font-weight:500; }
+
+  /*cta */
+  .cta{
+    margin: 70px 24px 24px; padding: 56px 32px; text-align:center;
+    background: var(--ink); color:#fff; border-radius: 20px;
+  }
+  .cta h2{ font-size: clamp(1.6rem,3.5vw,2.3rem); margin-bottom:14px; }
+  .cta p{ color: rgba(255,255,255,0.65); max-width: 480px; margin: 0 auto 28px; }
+  .cta-form{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .cta-form input{
+    padding:13px 18px; border-radius:100px; border:1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08); color:#fff; font-size:0.95rem; min-width:240px;
+  }
+  .cta-form input::placeholder{ color: rgba(255,255,255,0.45); }
+  .cta-form button{
+    background: var(--accent); color:#fff; border:0; padding:13px 24px;
+    border-radius:100px; font-weight:600; cursor:pointer; font-size:0.95rem;
+  }
+
+  /* footer */
+  footer{ padding: 32px 24px 40px; text-align:center; color: var(--muted); font-size:0.85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>Proyecto de Intervención Sociocomunitario</div>
+    <div class="nav-links">
+      <a href="#video">Video</a>
+      <a href="#detalle">Qué son</a>
+      <a href="#features">Por qué aprender</a>
+      <a href="#gallery">Héroes Nacionales</a>
+    </div>
+    <a href="#contacto" class="nav-cta">Empezar</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <h1>Estereotipos de los Héroes Nacionales</h1>
+    <p>Proyecto con fines educativos</p>
+    <div class="hero-ctas">
+      <a href="#video" class="btn-primary">Ver video informativo</a>
+      <a href="#features" class="btn-ghost">Más información</a>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="showcase wrap" id="video">
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/FycldptHGSE" allowfullscreen> </iframe>
+      <span class="duration-tag mono">00:00 / 03:12</span>
+      </div>
+    </div>
+  </section>
+
+  <!--que son-->
+  <section class="detail wrap" id="detalle">
+    <div class="detail-grid">
+      <div>
+        <span class="section-label mono">Qué son</span>
+        <h2>Qué son los Estereotipos de los Héroes Nacionales?</h2>
+        <p>Los estereotipos de los Héroes Nacionales son representaciones simplificadas y a menudo exageradas de figuras históricas que pueden distorsionar su verdadera imagen y legado.</p>
+        <p>Esto surgue de la necesidad de modelos a seguir, establecer una figura para el pueblo ayuda a formar una identidad colectiva "correcta".</p>
+      </div>
+      
+    </div>
+  </section>
+  
+  <!-- por que es importante -->
+  <section class="features wrap" id="features">
+    <div class="features-head">
+      <span class="section-label mono">Por qué es importante</span>
+      <h2>Por qué es importante aprender esto?</h2>
+      <p>Es importante entender que son los Estereotipos de los Heroés Nacionales para desarrollar: </p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-tag mono">1</span>
+        <h3>Desarrollo del Pensamiento Crítico</h3>
+        <p>Entender los estereotipos ayuda a desarrollar un pensamiento crítico y a cuestionar las narrativas dominantes.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag mono">2</span>
+        <h3>Conciencia Histórica</h3>
+        <p>Comprender los estereotipos permite tener una visión más realista de la historia y los personajes que la han moldeado.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-tag mono">3</span>
+        <h3>Desarrollo de Identidad Propia</h3>
+        <p>Reconocer los estereotipos ayuda a formar una identidad propia basada en una comprensión más realista de la historia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- imagenes -->
+  <section class="gallery wrap" id="gallery">
+    <span class="section-label mono">Héroes Nacionales</span>
+    <h2 style="margin-bottom:32px; font-size:clamp(1.7rem,3vw,2.3rem);">Algúnos Héroes Nacionales</h2>
+    <div class="gallery-grid">
+      <div class="img-slot has-img">
+        <a href="https://www.biografiasyvidas.com/biografia/s/san_martin.htm" target="_blank">
+        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.historiadelnuevomundo.com%2Fwp-content%2Fuploads%2F2017%2F07%2Fjose-de-san-martin.jpg&f=1&nofb=1&ipt=c3d96cbfdc0993ffc8595574999149ea058911191c794b26682991cd3d168194" alt="José de San Martín">
+        <span class="img-caption mono">San Martín</span>
+        </a>
+      </div>
+      <div class="img-slot has-img">
+      <a href="https://www.biografiasyvidas.com/biografia/b/belgrano.htm" target="_blank">
+      <img src="https://www.biografiasyvidas.com/biografia/b/fotos/belgrano_manuel.jpg" alt="Juan Manuel Belgrano">
+      <span class="img-caption mono"> Belgrano</span>
+      </a>
+    </div>
+      <div class="img-slot has-img">
+        <a href="https://www.biografiasyvidas.com/biografia/a/azurduy.htm" target="_blank">
+        <img src="https://www.biografiasyvidas.com/biografia/a/fotos/azurduy.jpg" alt="Juana Azurduy">
+       <span class="img-caption mono"> Juana Azurduy</span> 
+      </a>
+      </div>
+      <div class="img-slot has-img">
+        <a href="https://www.biografiasyvidas.com/biografia/s/sarmiento.htm" target="_blank">
+          <img src="https://www.biografiasyvidas.com/biografia/s/fotos/sarmiento_domingo.jpg" alt="Domingo Sarmiento">
+          <span class="img-caption mono"> Domingo Sarmiento</span>
+        </a>
+      </div>
+    </section>
+
+</main>
+
+<!-- QUIZ MINIGAME -->
+  <div class="quiz" id="contacto">
+    <div class="quiz-inner">
+
+      <div class="quiz-live" id="quizLive">
+        <div class="quiz-head">
+          <h2>¿Qué tanto conocés de los Héroes Nacionales?</h2>
+          <p>Respondé estas preguntas rápidas y descubrí tu puntaje</p>
+        </div>
+        <div class="quiz-progress" id="quizProgress"></div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+        <div class="score" id="quizScore">0/0</div>
+        <button class="quiz-replay" onclick="restartQuiz()">Jugar de nuevo</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Editá estas preguntas con datos reales sobre tu producto
+    const quizData = [
+      {
+        question: "¿Qué es un héroe nacional?",
+        options: [
+          "Figuras históricas reconocidas por actos de valor, entrega o sacrificio excepcional por su país.",
+          "Son personajes exclusivamente de ficción, inventados por los medios de comunicación para vender películas y series.",
+          "Son personas comunes que jamás enfrentaron conflictos ni tuvieron que tomar decisiones difíciles en su vida."
+        ],
+        correct: 0
+      },
+      {
+        question: '¿Cómo se define el "estereotipo" de un héroe nacional?',
+        options: [
+          "Una construcción cultural que reduce la personalidad de alguien a un símbolo de los valores de una nación.",
+          "Es el análisis crítico y minucioso de las decisiones, virtudes y errores de un personaje a lo largo de toda su vida histórica.",
+          "Es un tipo de monumento de bronce que se construye únicamente en las plazas públicas de las grandes ciudades."
+        ],
+        correct: 0
+      },
+      {
+        question: "¿Cómo influye la educación tradicional en la creación de estos estereotipos?",
+        options: [
+          'No cuestiona las acciones de los héroes y muestra la historia como "héroe bueno vs enemigo malo".',
+          "Fomenta la investigación en múltiples fuentes históricas para demostrar que los héroes tenían defectos graves y ocultos.",
+          "Organiza debates constantes y obligatorios en las aulas para criticar duramente cada acción de los próceres."
+        ],
+        correct: 0
+      },
+      {
+        question: '¿Cuáles son algunas de las consecuencias negativas de educar bajo la idea del "héroe perfecto"?',
+        options: [
+          "Limita el pensamiento crítico y dificulta que los jóvenes construyan su propia identidad.",
+          "Provoca que las personas pierdan por completo el interés en usar redes sociales o mirar documentales históricos.",
+          "Hace que los estudiantes dejen de asistir a la escuela por miedo a no alcanzar esa perfección."
+        ],
+        correct: 0
+      },
+      {
+        question: "¿Qué propósito tiene la sociedad al crear estos héroes ideales?",
+        options: [
+          "Crear modelos a seguir que inspiren a los jóvenes y generen pertenencia con el país.",
+          "Busca ocultar deliberadamente la historia real de la nación para evitar conflictos internacionales futuros.",
+          "El único objetivo es obligar a los estudiantes a memorizar fechas para aprobar los exámenes escolares."
+        ],
+        correct: 0
+      },
+      {
+        question: '¿Cómo es la "Situación Actual" respecto a la visión sobre los héroes nacionales?',
+        options: [
+          "Hoy se analiza con más crítica en redes y documentales, mostrando también sus decisiones y contexto.",
+          "Se ha prohibido por completo enseñar sobre las figuras históricas en todas las escuelas del país.",
+          "La gente acepta ciegamente todo lo que dicen los libros de texto antiguos, sin hacer ninguna pregunta."
+        ],
+        correct: 0
+      },
+      {
+        question: "¿Qué soluciones recomiendas para evitar la simplificación de la historia?",
+        options: [
+          "Fomentar una visión crítica y completa, mostrando virtudes y errores con materiales actualizados.",
+          "Se recomienda destruir todos los monumentos y cancelar las fechas conmemorativas para borrar el pasado.",
+          "La mejor solución es enseñar únicamente los errores y fracasos, para demostrar que nadie merece admiración."
+        ],
+        correct: 0
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let currentOrder = [];
+
+    function shuffle(array){
+      const arr = array.slice();
+      for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function renderProgress(){
+      const bar = document.getElementById('quizProgress');
+      bar.innerHTML = quizData.map((_, i) =>
+        `<span class="${i < quizIndex ? 'done' : ''}"></span>`
+      ).join('');
+    }
+
+    function renderQuestion(){
+      renderProgress();
+      const q = quizData[quizIndex];
+      document.getElementById('quizQuestion').textContent = q.question;
+      const optionsEl = document.getElementById('quizOptions');
+      optionsEl.innerHTML = '';
+
+      // currentOrder[posición mostrada] = índice original en q.options
+      currentOrder = shuffle(q.options.map((_, i) => i));
+
+      currentOrder.forEach((originalIndex, displayPos) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = q.options[originalIndex];
+        btn.onclick = () => selectAnswer(displayPos);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(displayPos){
+      const q = quizData[quizIndex];
+      const chosenOriginalIndex = currentOrder[displayPos];
+      const correctDisplayPos = currentOrder.indexOf(q.correct);
+      const buttons = document.querySelectorAll('.quiz-option');
+      buttons.forEach(b => b.disabled = true);
+      buttons[displayPos].classList.add(chosenOriginalIndex === q.correct ? 'correct' : 'wrong');
+      if(chosenOriginalIndex !== q.correct){ buttons[correctDisplayPos].classList.add('correct'); }
+      if(chosenOriginalIndex === q.correct) quizScore++;
+
+      setTimeout(() => {
+        quizIndex++;
+        if(quizIndex < quizData.length){
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 700);
+    }
+
+    function showResult(){
+      document.getElementById('quizLive').classList.add('hide');
+     document.getElementById('quizResult').classList.add('show');
+      document.getElementById('quizScore').textContent = `${quizScore}/${quizData.length}`;
+      const feedback = document.getElementById('quizFeedback');
+      const ratio = quizScore / quizData.length;
+    }
+
+    function restartQuiz(){
+      quizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quizResult').classList.remove('show');
+      document.getElementById('quizLive').classList.remove('hide');
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+
+<footer>
+  © 2026 Casale Emilio y Funes María. Trabajo Proyecto de Intervención Sociocomunitaria Historia + Ética
+</footer>
+
+</body>
+</html>
